@@ -4,9 +4,11 @@ Get a model with fewer than 5 billion parameters to write correct programs, solv
 
 ## Kaggle
 
-Download [Kaggle.ipynb](Kaggle.ipynb) from this private repository and import it into a private Kaggle notebook. Enable Internet and an NVIDIA GPU. Use a fresh session with no private datasets or attached secrets. The first cell prompts for a short-lived GitHub fine-grained token with Contents read-only access to this repository. Enter it in the hidden prompt only. Rerun that cell to pull main before starting a new experiment.
+Import [Kaggle.ipynb](Kaggle.ipynb) in a private Kaggle notebook with Internet and an NVIDIA GPU enabled. The first cell clones or updates the public main branch without a token. Reimport for changes to notebook cells. Run in a fresh session without secrets or private data.
 
-The notebook runs the repository's run.py directly. It defaults to practice with entry/harness.json and published weights. For a paired comparison choose the starter, candidate and ablation variants with the same seeds. Each run uses a new output folder. Download the results archive before ending the session. Local Python executes generated code without isolation when Docker is unavailable. Use that option only on a disposable runtime.
+Start with the [2B checkpoint](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc) or set BASE to Qwen/Qwen3.5-4B for the [original 4B baseline](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a). Attach the original safetensors with Add Input or let the runner download them. The notebook checks attached shards against Hugging Face SHA-256 metadata and downloads the locked configuration and tokenizer. Attached weights use run.serve_command, downloaded weights use run.py serve. Both use run.py practice.
+
+Run starter, candidate and ablation on matching seeds with the same base. Download the results archive before ending the session. Local Python runs generated code without isolation when Docker is unavailable. Enable it only on a disposable runtime.
 
 Keep the personal report outside Git. The root REPORT.md is a blank template. The original Practice_v2.ipynb embeds its own evaluator and is independent of this workflow.
 
