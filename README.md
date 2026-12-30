@@ -8,7 +8,7 @@ Import [Kaggle.ipynb](Kaggle.ipynb) in a private Kaggle notebook with Internet a
 
 Start with the [2B checkpoint](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc) or set BASE to Qwen/Qwen3.5-4B for the [original 4B baseline](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a). Attach the original safetensors with Add Input or let the runner download them. The notebook checks attached shards against Hugging Face SHA-256 metadata and downloads the locked configuration and tokenizer. Attached weights use run.serve_command, downloaded weights use run.py serve. Both use run.py practice.
 
-Run starter, candidate and ablation on matching seeds with the same base. Download the results archive before ending the session. Local Python runs generated code without isolation when Docker is unavailable. Enable it only on a disposable runtime.
+Run starter, candidate and ablation on matching seeds with the same base. Download the results archive before ending the session. On Kaggle the notebook automatically selects `--local-python` when Docker is unavailable. Generated scripts then run without isolation, so use a disposable session without secrets or private data.
 
 Keep the personal report outside Git. The root REPORT.md is a blank template. The original Practice_v2.ipynb embeds its own evaluator and is independent of this workflow.
 
