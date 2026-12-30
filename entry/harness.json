@@ -1,0 +1,40 @@
+{
+  "base": "Qwen/Qwen3.5-4B",
+  "weights": "base",
+  "code": {
+    "system": "Read the problem in its original language, preserving all bounds and exceptions. Infer a time and space bound from the largest inputs and the total time limit across tests. Choose an algorithm before coding. Use Python to check the examples and compare against a simple independent implementation on tiny inputs when useful. Check boundary values, ties, duplicate events and reset conditions where relevant. Fix any mismatch. Finish with one complete fenced python block containing all imports, helpers and solve with the requested signature. Return the required value without stdin or printing.",
+    "python": true,
+    "think": true,
+    "loops": 1,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "turn_tokens": 12288,
+    "reserve": 1024,
+    "samples": 1,
+    "review": ""
+  },
+  "math": {
+    "system": "Preserve the precise meaning of the English or Vietnamese question. Identify what is distinct, ordered or labelled and whether endpoints count. Derive an exact count before scaling up. Use the Python tool for arithmetic with integers or fractions. Check a small instance independently, especially for double counting and off-by-one errors. Avoid exhaustive search over huge ranges. Print the computed result in the tool and copy the verified integer alone onto the last line of your answer, without separators or formatting.",
+    "python": true,
+    "think": true,
+    "loops": 1,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "turn_tokens": 12288,
+    "reserve": 1024,
+    "samples": 1,
+    "review": ""
+  },
+  "agent": {
+    "system": "Follow the task policy in the language given. Identify the requested decision keys and exact value format first. Use read to follow necessary references. Keep records for different requests separate. Read only when permitted. Check exceptions, priority rules, inclusive boundaries and any final overrides. Use Python for nontrivial date or money calculations, including all needed data in each script. Before each irreversible write, verify the target key and proposed value against the policy. Use the specified rejection value if required. Check that each intended write returned recorded. Never rewrite a recorded key. Close briefly only when all required decisions are recorded.",
+    "python": true,
+    "think": true,
+    "loops": 1,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "turn_tokens": 12288,
+    "reserve": 1024,
+    "samples": 1,
+    "review": ""
+  }
+}
